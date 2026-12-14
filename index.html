@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A private, independent launcher and network diagnostics dashboard for the official Google Gemini website."
+    />
+    <meta name="theme-color" content="#f5f6fa" />
+    <title>Gemini Private Workspace</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Gemini Private Workspace home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>Gemini <span class="brand-light">Private Workspace</span></span>
+      </a>
+      <span class="independent-label">Independent project · Not affiliated with Google</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Your private launcher</p>
+        <h1 id="page-title">A simpler way to open Gemini.</h1>
+        <p class="hero-copy">
+          Go straight to the official Google Gemini website. Sign-in and conversations stay with Google;
+          this dashboard never creates a chat or stores your activity.
+        </p>
+        <a
+          class="launch-button"
+          href="https://gemini.google.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Open Gemini</span>
+          <span class="launch-arrow" aria-hidden="true">↗</span>
+        </a>
+        <p class="launch-note">Opens the official site in a new tab. Google may ask you to sign in.</p>
+      </section>
+
+      <section class="panel diagnostics-panel" aria-labelledby="diagnostics-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Connection</p>
+            <h2 id="diagnostics-title">Network diagnostics</h2>
+          </div>
+          <button class="secondary-button" type="button" data-run-diagnostics>
+            Run diagnostics
+          </button>
+        </div>
+        <p class="section-intro">
+          Checks run only when requested. Browser security limits what a webpage can verify.
+        </p>
+        <div class="status-grid">
+          <article class="status-card">
+            <span class="status-label">This dashboard</span>
+            <strong class="status-value" data-status="app">Available</strong>
+            <p class="status-detail">The page and its interface have loaded.</p>
+          </article>
+          <article class="status-card">
+            <span class="status-label">Gemini HTTPS</span>
+            <strong class="status-value" data-status="gemini">Not checked</strong>
+            <p class="status-detail" data-detail="gemini">Run a check to test for a response.</p>
+          </article>
+          <article class="status-card">
+            <span class="status-label">DNS resolution</span>
+            <strong class="status-value" data-status="dns">Unable to determine</strong>
+            <p class="status-detail">Web browsers do not expose a general DNS lookup API.</p>
+          </article>
+          <article class="status-card">
+            <span class="status-label">Browser support</span>
+            <strong class="status-value" data-status="browser">Checking</strong>
+            <p class="status-detail" data-detail="browser">Checking required browser features.</p>
+          </article>
+          <article class="status-card">
+            <span class="status-label">Google sign-in / access</span>
+            <strong class="status-value" data-status="auth">Unable to determine</strong>
+            <p class="status-detail">
+              Only Google can confirm account access. Check the official Gemini tab for sign-in or policy messages.
+            </p>
+          </article>
+        </div>
+        <p class="diagnostic-caveat">
+          A response does not prove Gemini or sign-in will work. A failure cannot identify whether DNS,
+          a firewall, proxy, TLS inspection, endpoint security, browser policy, or a temporary outage is responsible.
+        </p>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel" aria-labelledby="privacy-title">
+          <p class="eyebrow">Your data</p>
+          <h2 id="privacy-title">Privacy, clearly stated</h2>
+          <ul class="plain-list">
+            <li>No prompts, responses, credentials, or application-side chat history.</li>
+            <li>No backend, database, analytics, or tracking scripts.</li>
+            <li>No app-created cookies or browser storage. Theme choice resets on reload.</li>
+            <li>Browser history is controlled by your browser; this app cannot disable or erase it.</li>
+            <li>Google Account activity and Gemini history are controlled by Google settings.</li>
+          </ul>
+          <p class="subtle-note">
+            Incognito or InPrivate may reduce local history, but does not guarantee anonymity or prevent
+            employer, network, or service-provider monitoring.
+          </p>
+        </section>
+
+        <section class="panel" aria-labelledby="troubleshooting-title">
+          <p class="eyebrow">If Gemini will not open</p>
+          <h2 id="troubleshooting-title">Troubleshooting</h2>
+          <ol class="plain-list numbered-list">
+            <li>Open Gemini directly and note the exact error and time.</li>
+            <li>Ask IT whether <code>gemini.google.com</code> and <code>accounts.google.com</code> are permitted over HTTPS.</li>
+            <li>Ask IT to review DNS, firewall, proxy authentication, TLS inspection, endpoint security, and managed-browser policies.</li>
+            <li>For work accounts, ask your Workspace administrator to confirm Gemini is enabled for your account.</li>
+            <li>Have IT consult Google's current <a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings" target="_blank" rel="noopener noreferrer">Gemini firewall guidance</a> for any additional required hosts and routes.</li>
+          </ol>
+          <p class="subtle-note">
+            Do not disable security controls or use an unapproved proxy, VPN, or tunnel. This launcher does not bypass restrictions.
+          </p>
+        </section>
+      </div>
+
+      <section class="panel settings-panel" aria-labelledby="settings-title">
+        <div>
+          <p class="eyebrow">Appearance</p>
+          <h2 id="settings-title">Settings</h2>
+          <p class="section-intro">Choose a theme for this page. Your choice is temporary and is not saved.</p>
+        </div>
+        <div class="theme-controls" role="group" aria-label="Color theme">
+          <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Gemini Private Workspace is an independent project, not an official Google product.</span>
+      <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">gemini.google.com ↗</a>
+    </footer>
+  </body>
+</html>
